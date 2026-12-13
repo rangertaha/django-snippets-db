@@ -13,14 +13,14 @@ A reusable Django app for storing and serving reusable code snippets.
 `django-snippets-db` adds a snippets database to any Django project. It
 provides:
 
-- **Models** — `Snippet` (title, code, usage, example, description, rank,
+- `Snippet` (title, code, usage, example, description, rank,
   slug, categories, related snippets) and `Category`, with slugs generated
   automatically from titles/names on save.
-- **Views** — a paginated snippet list with title search (`?q=...`) and a
+- A paginated snippet list with title search (`?q=...`) and a
   slug-based detail view, rendered from overridable templates.
-- **REST API** — `/api/snippets/` and `/api/categories/` endpoints built on
+- `/api/snippets/` and `/api/categories/` endpoints built on
   Django REST Framework.
-- **Admin** — both models registered with list displays and search.
+- Both models registered in the admin with list displays and search.
 
 It requires Python 3.12+, Django 5.2 LTS, and Django REST Framework 3.17+.
 
@@ -72,12 +72,12 @@ This exposes:
 
 ## Configuration
 
-- **Templates** — the bundled `snippets/snippet_list.html` and
+- The bundled `snippets/snippet_list.html` and
   `snippets/snippet_detail.html` extend a project-level `base.html` and fill
   `navbar`, `breadcrumb`, `lsidebar`, and content blocks (see
   `example/templates/base.html` for a working Bootstrap 3 base). Override
   the templates in your project to restyle them.
-- **REST Framework** — the API uses your project-wide `REST_FRAMEWORK`
+- The API uses your project-wide `REST_FRAMEWORK`
   settings (permissions, pagination, etc.); nothing snippet-specific is
   required.
 
