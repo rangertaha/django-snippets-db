@@ -4,7 +4,7 @@ from .models import Category, Snippet
 
 
 class SnippetSerializer(serializers.HyperlinkedModelSerializer):
-    categories = serializers.StringRelatedField(many=True, read_only=True)
+    categories = serializers.StringRelatedField[Category](many=True, read_only=True)
 
     class Meta:
         model = Snippet

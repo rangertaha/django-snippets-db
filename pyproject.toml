@@ -29,26 +29,37 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
-    "Django>=5.2,<5.3",
-    "djangorestframework>=3.17",
+    "Django>=5.2.20,<5.3",
+    "djangorestframework>=3.18.3",
 ]
 
 [project.optional-dependencies]
 example = [
-    "django-bootstrap3>=26.1",
+    "django-bootstrap3>=26.3",
+]
+docs = [
+    "sphinx>=8.2,<10",
+    "furo>=2025.12.19",
+    "myst-parser>=5.2,<6",
 ]
 
 [project.urls]
-Homepage = "https://github.com/Rangertaha/django-snippets-db"
-Repository = "https://github.com/Rangertaha/django-snippets-db"
-Issues = "https://github.com/Rangertaha/django-snippets-db/issues"
-Changelog = "https://github.com/Rangertaha/django-snippets-db/blob/master/CHANGELOG.md"
+Homepage = "https://github.com/rangertaha/django-snippets-db"
+Documentation = "https://rangertaha.github.io/django-snippets-db/"
+Repository = "https://github.com/rangertaha/django-snippets-db"
+Issues = "https://github.com/rangertaha/django-snippets-db/issues"
+Changelog = "https://github.com/rangertaha/django-snippets-db/blob/master/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
-    "coverage>=7",
-    "mypy>=1",
-    "ruff>=0.15",
+    "django-stubs[compatible-mypy]>=5.2.9,<5.3",
+    "djangorestframework-stubs>=3.16",
+    "mypy>=1.19",
+    "pip-audit>=2.10.1",
+    "pytest>=9.2",
+    "pytest-cov>=7.1",
+    "pytest-django>=4.14",
+    "ruff>=0.17.7",
 ]
 
 [tool.hatch.version]
@@ -56,7 +67,6 @@ path = "src/snippets/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/snippets"]
-exclude = ["src/snippets/tests.py"]
 
 [tool.hatch.build.targets.sdist]
 include = [
@@ -82,23 +92,39 @@ select = [
     "DJ",  # flake8-django
 ]
 ignore = [
-    # null=True on string fields: fixing requires a schema migration
-    # (behavior-changing); tracked as a follow-up.
+    # The models use null=True on text fields; changing that needs a migration.
     "DJ001",
 ]
 
 [tool.mypy]
 python_version = "3.12"
-files = ["src/snippets"]
+files = ["src/snippets", "tests"]
 exclude = ["migrations"]
-ignore_missing_imports = true
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+disallow_untyped_defs = true
 check_untyped_defs = true
 warn_unused_configs = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+[tool.django-stubs]
+django_settings_module = "tests.settings"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+testpaths = ["tests"]
+pythonpath = ["."]
+django_find_project = false
+addopts = "--cov --cov-report=term-missing --cov-fail-under=80"
+filterwarnings = ["error::DeprecationWarning"]
 
 [tool.coverage.run]
 source = ["snippets"]
 branch = true
+omit = ["*/migrations/*"]
 
 [tool.coverage.report]
 show_missing = true
-omit = ["*/migrations/*", "*/tests.py"]
