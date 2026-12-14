@@ -1,6 +1,6 @@
 from typing import Any
 
-from django.db.models import QuerySet
+from django.db.models import Count, QuerySet
 from django.views.generic import DetailView, ListView
 from rest_framework import viewsets
 
@@ -14,7 +14,9 @@ class SnippetViewDetail(DetailView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        context["categories"] = Category.objects.filter().distinct()
+        context["categories"] = Category.objects.annotate(
+            snippet_count=Count("snippets")
+        )
         context["form"] = SnippetForm()
         return context
 
@@ -32,7 +34,9 @@ class SnippetViewList(ListView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        context["categories"] = Category.objects.filter().distinct()
+        context["categories"] = Category.objects.annotate(
+            snippet_count=Count("snippets")
+        )
         context["form"] = SnippetForm()
         context["query"] = self.request.GET.get("q", "")
         return context

@@ -200,6 +200,21 @@ class SnippetViewTests(TestCase):
         self.assertIn("categories", response.context)
         self.assertIsInstance(response.context["form"], SnippetForm)
 
+    def test_sidebar_counts_snippets_per_category(self):
+        shell = Category.objects.create(name="Shell")
+        Category.objects.create(name="Empty")
+        for code in ("ls", "pwd"):
+            Snippet.objects.create(title=code, code=code).categories.add(shell)
+
+        for url in (
+            reverse("snippet-list"),
+            reverse("snippet-detail", args=["ls"]),
+        ):
+            response = self.client.get(url)
+            counts = {c.name: c.snippet_count for c in response.context["categories"]}
+            self.assertEqual(counts, {"Shell": 2, "Empty": 0})
+            self.assertContains(response, '<span class="badge">2</span>&nbsp;Shell')
+
     def test_list_view_search_filters_by_title(self):
         match = Snippet.objects.create(title="List files", code="ls -la", rank=1)
         Snippet.objects.create(title="Print dir", code="pwd", rank=2)
@@ -368,7 +383,9 @@ class SnippetViewEdgeTests(TestCase):
         self.assertContains(response, 'href="?q=snippet&amp;page=2"')
         self.assertContains(response, 'value="snippet"')
 
-        response = self.client.get(reverse("snippet-list"), {"q": "snippet", "page": "2"})
+        response = self.client.get(
+            reverse("snippet-list"), {"q": "snippet", "page": "2"}
+        )
         self.assertEqual(len(response.context["object_list"]), 2)
 
     def test_list_view_second_page(self):

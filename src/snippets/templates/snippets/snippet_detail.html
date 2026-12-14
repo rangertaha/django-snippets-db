@@ -12,7 +12,7 @@
     <h4>Categories</h4>
     <ol class="list-unstyled">
         {% for obj in categories.all %}
-        <li><span class="badge">{{ obj.count }}</span>&nbsp;{{ obj.name }}</li>
+        <li><span class="badge">{{ obj.snippet_count }}</span>&nbsp;{{ obj.name }}</li>
         {% endfor %}
     </ol>
 </div>
