@@ -28,8 +28,6 @@ class Category(models.Model):
     description = models.TextField(blank=True, null=True)
     count = models.IntegerField(default=0)
 
-    # category =
-
     class Meta:
         ordering = ("rank",)
         verbose_name_plural = "Categories"
