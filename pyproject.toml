@@ -34,9 +34,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-example = [
-    "django-bootstrap3>=26.3",
-]
 docs = [
     "sphinx>=8.2,<10",
     "furo>=2025.12.19",

@@ -310,6 +310,13 @@ class SnippetViewEdgeTests(TestCase):
         self.assertEqual(len(response.context["object_list"]), 10)
         self.assertTrue(response.context["page_obj"].has_next())
 
+    def test_list_view_renders_pagination_links(self):
+        for i in range(12):
+            Snippet.objects.create(title=f"Snippet {i}", code=f"cmd {i}")
+        response = self.client.get(reverse("snippet-list"))
+        self.assertTemplateUsed(response, "snippets/pagination.html")
+        self.assertContains(response, 'href="?page=2"')
+
     def test_list_view_second_page(self):
         for i in range(12):
             Snippet.objects.create(title=f"Snippet {i}", code=f"cmd {i}")

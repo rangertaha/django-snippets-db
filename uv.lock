@@ -385,18 +385,6 @@ wheels = [
 ]
 
 [[package]]
-name = "django-bootstrap3"
-version = "26.3"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "django" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/12/32/2389e1b0b7cba369e5736c0b576893dd7b820cf31badc8b04e22252c2ddb/django_bootstrap3-26.3.tar.gz", hash = "sha256:9fdd8b4fa027c6f4d6d296cd2d9e8b429ebb6bd5cef654bbe9d29ad3e3f7394b", size = 69513, upload-time = "2026-10-11T09:54:26.878Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b6/98/9051754cfda101bc706c9dec98ae586fad063bd1ec049f0814aaec0183f2/django_bootstrap3-26.3-py3-none-any.whl", hash = "sha256:3420be4c2a13c0673b7153353684349d3229114f4379c2eb6c5358300d59405f", size = 25109, upload-time = "2026-10-11T09:54:25.719Z" },
-]
-
-[[package]]
 name = "django-snippets-db"
 source = { editable = "." }
 dependencies = [
@@ -410,9 +398,6 @@ docs = [
     { name = "myst-parser" },
     { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
     { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
-]
-example = [
-    { name = "django-bootstrap3" },
 ]
 
 [package.dev-dependencies]
@@ -430,13 +415,12 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "django", specifier = ">=5.2.20,<5.3" },
-    { name = "django-bootstrap3", marker = "extra == 'example'", specifier = ">=26.3" },
     { name = "djangorestframework", specifier = ">=3.18.3" },
     { name = "furo", marker = "extra == 'docs'", specifier = ">=2025.12.19" },
     { name = "myst-parser", marker = "extra == 'docs'", specifier = ">=5.2,<6" },
     { name = "sphinx", marker = "extra == 'docs'", specifier = ">=8.2,<10" },
 ]
-provides-extras = ["docs", "example"]
+provides-extras = ["docs"]
 
 [package.metadata.requires-dev]
 dev = [

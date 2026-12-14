@@ -129,7 +129,6 @@ INSTALLED_APPS = (
     "django.contrib.staticfiles",
     "snippets",
     "simpleapp",
-    "bootstrap3",
     "rest_framework",
 )
 
