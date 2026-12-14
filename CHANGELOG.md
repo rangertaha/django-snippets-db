@@ -11,6 +11,8 @@ project has not yet been published to PyPI.
 
 ## [Unreleased]
 
+
+## [0.1.0] - 2026-12-13
 ### Added
 
 - `pyproject.toml` packaging (hatchling, PEP 621 metadata) with the version
@@ -79,5 +81,6 @@ Initial development version; never published to PyPI.
   file-type/extension choices) were dropped during initial development as
   the app was refocused on code snippets.
 
-[Unreleased]: https://github.com/Rangertaha/django-snippets-db/compare/f8178b6...HEAD
+[Unreleased]: https://github.com/rangertaha/django-snippets-db/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/rangertaha/django-snippets-db/releases/tag/v0.1.0
 [0.0.1]: https://github.com/Rangertaha/django-snippets-db/commits/f8178b6
