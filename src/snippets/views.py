@@ -1,3 +1,6 @@
+from typing import Any
+
+from django.db.models import QuerySet
 from django.views.generic import DetailView, ListView
 from rest_framework import viewsets
 
@@ -9,7 +12,7 @@ from .serializers import CategorySerializer, SnippetSerializer
 class SnippetViewDetail(DetailView):
     model = Snippet
 
-    def get_context_data(self, **kwargs):
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
         context["categories"] = Category.objects.filter().distinct()
         context["form"] = SnippetForm()
@@ -20,7 +23,7 @@ class SnippetViewList(ListView):
     model = Snippet
     paginate_by = 10
 
-    def get_queryset(self):
+    def get_queryset(self) -> QuerySet[Snippet]:
         if self.request.GET.get("q"):
             return self.model.objects.filter(
                 active=True, title__icontains=self.request.GET["q"]
@@ -28,7 +31,7 @@ class SnippetViewList(ListView):
         else:
             return self.model.objects.all()
 
-    def get_context_data(self, **kwargs):
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
         context["categories"] = Category.objects.filter().distinct()
         context["form"] = SnippetForm()

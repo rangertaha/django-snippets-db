@@ -3,12 +3,12 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 from rest_framework import status
-from rest_framework.test import APIClient
+from rest_framework.test import APITestCase
 
-from .admin import CategoryAdmin, SnippetAdmin
-from .forms import SnippetForm
-from .models import Category, Snippet
-from .serializers import CategorySerializer, SnippetSerializer
+from snippets.admin import CategoryAdmin, SnippetAdmin
+from snippets.forms import SnippetForm
+from snippets.models import Category, Snippet
+from snippets.serializers import CategorySerializer, SnippetSerializer
 
 
 class CategoryModelTests(TestCase):
@@ -126,10 +126,7 @@ class SerializerTests(TestCase):
         self.assertEqual(data["slug"], "shell")
 
 
-class SnippetAPITests(TestCase):
-    def setUp(self):
-        self.client = APIClient()
-
+class SnippetAPITests(APITestCase):
     def test_list_snippets(self):
         Snippet.objects.create(title="List files", code="ls -la")
         response = self.client.get("/api/snippets/")
@@ -264,9 +261,8 @@ class AdminTests(TestCase):
         self.assertEqual(response.context["cl"].result_count, 1)
 
 
-class SnippetAPIDetailTests(TestCase):
+class SnippetAPIDetailTests(APITestCase):
     def setUp(self):
-        self.client = APIClient()
         self.snippet = Snippet.objects.create(title="List files", code="ls -la", rank=1)
 
     def test_retrieve_snippet(self):

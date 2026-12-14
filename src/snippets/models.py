@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.db import models
 from django.db.models.signals import pre_save
 from django.dispatch import receiver
@@ -32,7 +34,7 @@ class Category(models.Model):
         ordering = ("rank",)
         verbose_name_plural = "Categories"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name or ""
 
 
@@ -59,19 +61,19 @@ class Snippet(models.Model):
     class Meta:
         ordering = ("rank",)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.title or ""
 
 
 @receiver(pre_save, sender=Snippet)
-def pre_snippet(sender, **kwargs):
+def pre_snippet(sender: type[Snippet], **kwargs: Any) -> None:
     snippet = kwargs["instance"]
     if not snippet.slug:
         snippet.slug = slugify(snippet.title)
 
 
 @receiver(pre_save, sender=Category)
-def slugify_category_name(sender, **kwargs):
+def slugify_category_name(sender: type[Category], **kwargs: Any) -> None:
     category = kwargs["instance"]
     if not category.slug:
         category.slug = slugify(category.name)
