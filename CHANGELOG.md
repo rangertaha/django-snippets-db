@@ -6,11 +6,48 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-Entries for 2016 were reconstructed from git history after the fact; the
-project has not yet been published to PyPI.
+Entries for 2016 were reconstructed from git history after the fact.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
+### Changed
+
+- The bundled templates no longer override the `navbar` block, so the
+  project's `base.html` decides the navbar. The Systems and Applications
+  sidebars and the add-snippet modal were removed from them, and
+  `django-bootstrap3` is no longer needed.
+- Searching the snippet list (`?q=`) now matches every snippet the list shows,
+  not only snippets with `active` set.
+- Raised the minimum versions to Django 5.2.20 and Django REST Framework
+  3.18.3.
+
+### Added
+
+- `snippets/pagination.html` ships with the app. Page links keep the search
+  query, and the search box shows it.
+- The list and detail views annotate each category with `snippet_count`,
+  shown in the sidebar.
+- Docs site (Sphinx, Furo) with a usage guide and API reference.
+- pytest test suite with an 80% coverage gate, pip-audit, CodeQL and
+  Dependabot.
+
+### Fixed
+
+- The list and detail views raised `TemplateSyntaxError` or
+  `TemplateDoesNotExist` outside the example project, because the templates
+  loaded `bootstrap3` and included files that only existed in `example/`.
+- A second snippet or category with the same title or name raised
+  `IntegrityError` (a 500 from the API). Slugs now get a numeric suffix, and
+  untitled snippets no longer all get the slug `none`.
+- `str()` on a snippet without a title or a category without a name raised
+  `TypeError`.
+- The category counts in the sidebar were always 0.
+
+### Removed
+
+- The `example` extra.
 
 ## [0.1.0] - 2026-12-13
 ### Added
@@ -81,6 +118,7 @@ Initial development version; never published to PyPI.
   file-type/extension choices) were dropped during initial development as
   the app was refocused on code snippets.
 
-[Unreleased]: https://github.com/rangertaha/django-snippets-db/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/rangertaha/django-snippets-db/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/rangertaha/django-snippets-db/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/rangertaha/django-snippets-db/releases/tag/v0.1.0
-[0.0.1]: https://github.com/Rangertaha/django-snippets-db/commits/f8178b6
+[0.0.1]: https://github.com/rangertaha/django-snippets-db/commits/4796e48
