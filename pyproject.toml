@@ -49,9 +49,9 @@ Changelog = "https://github.com/rangertaha/django-snippets-db/blob/master/CHANGE
 
 [dependency-groups]
 dev = [
-    "django-stubs[compatible-mypy]>=5.2.9,<5.3",
-    "djangorestframework-stubs>=3.16",
-    "mypy>=1.19",
+    "django-stubs[compatible-mypy]>=6.1.3,<6.2",
+    "djangorestframework-stubs>=3.18.2",
+    "mypy>=2.4.1",
     "pip-audit>=2.10.1",
     "pytest>=9.2",
     "pytest-cov>=7.1",
