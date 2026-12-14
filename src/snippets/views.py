@@ -51,18 +51,14 @@ class CategoryViewList(ListView):
 
 
 class SnippetAPIViewSet(viewsets.ModelViewSet):
-    """
-    API endpoint that allows users to be viewed or edited.
-    """
+    """API endpoint for listing, creating, updating and deleting snippets."""
 
     queryset = Snippet.objects.all().order_by("-rank")
     serializer_class = SnippetSerializer
 
 
 class CategoryAPIViewSet(viewsets.ModelViewSet):
-    """
-    API endpoint that allows users to b
-    """
+    """API endpoint for listing, creating, updating and deleting categories."""
 
     queryset = Category.objects.all()
     serializer_class = CategorySerializer

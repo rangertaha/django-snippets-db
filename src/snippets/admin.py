@@ -1,11 +1,6 @@
-import logging
-
 from django.contrib import admin
 
 from .models import Category, Snippet
-
-# Get an instance of a logger
-logger = logging.getLogger(__name__)
 
 
 @admin.register(Category)
@@ -17,4 +12,4 @@ class CategoryAdmin(admin.ModelAdmin):
 @admin.register(Snippet)
 class SnippetAdmin(admin.ModelAdmin):
     list_display = ("rank", "code", "title", "description")
-    search_fields = ("rank", "code", "title", "code", "description")
+    search_fields = ("rank", "title", "code", "description")
