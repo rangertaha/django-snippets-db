@@ -1,3 +1,5 @@
+from importlib.metadata import version
+
 from django.contrib import admin
 from django.contrib.auth.models import User
 from django.test import TestCase
@@ -5,6 +7,7 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 
+import snippets
 from snippets.admin import CategoryAdmin, SnippetAdmin
 from snippets.forms import SnippetForm
 from snippets.models import Category, Snippet
@@ -394,3 +397,7 @@ class SnippetViewEdgeTests(TestCase):
         response = self.client.get(reverse("snippet-list"), {"page": 2})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.context["object_list"]), 2)
+
+
+def test_version_matches_package_metadata():
+    assert snippets.__version__ == version("django-snippets-db")

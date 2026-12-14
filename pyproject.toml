@@ -59,6 +59,10 @@ dev = [
     "ruff>=0.17.7",
 ]
 
+[tool.uv]
+# Rebuild the editable install when the version in __init__.py changes.
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/snippets/__init__.py" }]
+
 [tool.hatch.version]
 path = "src/snippets/__init__.py"
 
