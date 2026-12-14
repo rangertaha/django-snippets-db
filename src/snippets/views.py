@@ -24,12 +24,11 @@ class SnippetViewList(ListView):
     paginate_by = 10
 
     def get_queryset(self) -> QuerySet[Snippet]:
-        if self.request.GET.get("q"):
-            return self.model.objects.filter(
-                active=True, title__icontains=self.request.GET["q"]
-            ).distinct()
-        else:
-            return self.model.objects.all()
+        queryset = super().get_queryset()
+        query = self.request.GET.get("q")
+        if query:
+            queryset = queryset.filter(title__icontains=query)
+        return queryset
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
