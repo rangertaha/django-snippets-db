@@ -2,7 +2,7 @@
 <div class="center-block pagination text-center">
     <ul class="pagination">
         {% if page_obj.has_previous %}
-        <li><a href="?page={{ page_obj.previous_page_number }}">«</a></li>
+        <li><a href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">«</a></li>
         {% else %}
         <li class="disabled"><a href="">«</a></li>
         {% endif %}
@@ -10,12 +10,12 @@
             {% if p == page_obj.number %}
             <li  class="active"><a href="#">{{ p }}</a></li>
             {% else %}
-            <li><a href="?page={{ p }}">{{ p }}</a></li>
+            <li><a href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ p }}">{{ p }}</a></li>
             {% endif %}
         {% endfor %}
 
         {% if page_obj.has_next %}
-        <li><a href="?page={{ page_obj.next_page_number }}">»</a></li>
+        <li><a href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ page_obj.next_page_number }}">»</a></li>
         {% else %}
         <li class="disabled"><a href="">»</a></li>
         {% endif %}
