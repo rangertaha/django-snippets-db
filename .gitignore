@@ -66,3 +66,11 @@ target/
 
 # Project-local virtualenv
 .venv/
+
+# Example project database
+example/dev.db
+
+# Plans
+plans/
+PLAN.md
+*.plan.md

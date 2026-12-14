@@ -128,7 +128,6 @@ INSTALLED_APPS = (
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "snippets",
-    "simpleapp",
     "rest_framework",
 )
 
