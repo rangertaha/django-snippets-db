@@ -6,19 +6,23 @@ on:
   pull_request:
     branches: [master]
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.14"
+          enable-cache: true
 
       - name: Install dependencies
-        run: uv sync --extra example --dev
+        run: uv sync --locked --dev
 
       - name: Ruff lint
         run: uv run ruff check .
@@ -29,6 +33,9 @@ jobs:
       - name: mypy
         run: uv run mypy
 
+      - name: pip-audit
+        run: uv run pip-audit --skip-editable
+
   test:
     runs-on: ubuntu-latest
     strategy:
@@ -36,18 +43,16 @@ jobs:
       matrix:
         python-version: ["3.12", "3.13", "3.14"]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
+          enable-cache: true
 
       - name: Install dependencies
-        run: uv sync --extra example --dev
+        run: uv sync --locked --dev
 
       - name: Run tests with coverage
-        run: uv run coverage run example/manage.py test snippets
-
-      - name: Coverage report
-        run: uv run coverage report
+        run: uv run pytest
