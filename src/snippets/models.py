@@ -65,15 +65,28 @@ class Snippet(models.Model):
         return self.title or ""
 
 
+def unique_slug(instance: Snippet | Category, value: str | None) -> str:
+    """Slugify ``value``, adding -2, -3, ... until no other row uses it."""
+    max_length = instance._meta.get_field("slug").max_length or 50
+    base = slugify(value or "")[:max_length] or instance._meta.model_name or "item"
+    others = type(instance)._default_manager.exclude(pk=instance.pk)
+    slug, n = base, 2
+    while others.filter(slug=slug).exists():
+        suffix = f"-{n}"
+        slug = base[: max_length - len(suffix)].rstrip("-") + suffix
+        n += 1
+    return slug
+
+
 @receiver(pre_save, sender=Snippet)
 def pre_snippet(sender: type[Snippet], **kwargs: Any) -> None:
     snippet = kwargs["instance"]
     if not snippet.slug:
-        snippet.slug = slugify(snippet.title)
+        snippet.slug = unique_slug(snippet, snippet.title)
 
 
 @receiver(pre_save, sender=Category)
 def slugify_category_name(sender: type[Category], **kwargs: Any) -> None:
     category = kwargs["instance"]
     if not category.slug:
-        category.slug = slugify(category.name)
+        category.slug = unique_slug(category, category.name)

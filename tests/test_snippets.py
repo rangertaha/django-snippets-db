@@ -27,6 +27,10 @@ class CategoryModelTests(TestCase):
     def test_str_without_name(self):
         self.assertEqual(str(Category.objects.create()), "")
 
+    def test_duplicate_names_get_unique_slugs(self):
+        Category.objects.create(name="Shell")
+        self.assertEqual(Category.objects.create(name="Shell").slug, "shell-2")
+
     def test_default_count_is_zero(self):
         self.assertEqual(Category.objects.create(name="Empty").count, 0)
 
@@ -50,6 +54,28 @@ class SnippetModelTests(TestCase):
     def test_slug_is_autofilled_from_title_on_save(self):
         snippet = Snippet.objects.create(title="List All Files", code="ls -la")
         self.assertEqual(snippet.slug, "list-all-files")
+
+    def test_duplicate_titles_get_unique_slugs(self):
+        first = Snippet.objects.create(title="List files", code="ls")
+        second = Snippet.objects.create(title="List files", code="ls -la")
+        third = Snippet.objects.create(title="List files", code="ls -1")
+        self.assertEqual(
+            [first.slug, second.slug, third.slug],
+            ["list-files", "list-files-2", "list-files-3"],
+        )
+
+    def test_untitled_snippets_get_unique_slugs(self):
+        first = Snippet.objects.create(code="ls")
+        second = Snippet.objects.create(code="pwd")
+        self.assertEqual([first.slug, second.slug], ["snippet", "snippet-2"])
+
+    def test_unique_slug_fits_max_length(self):
+        title = "x" * 600
+        Snippet.objects.create(title=title, code="a")
+        snippet = Snippet.objects.create(title=title, code="b")
+        assert snippet.slug is not None
+        self.assertEqual(len(snippet.slug), 512)
+        self.assertTrue(snippet.slug.endswith("-2"))
 
     def test_explicit_slug_is_preserved(self):
         snippet = Snippet.objects.create(title="List files", slug="ls", code="ls -la")
@@ -142,6 +168,14 @@ class SnippetAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(Snippet.objects.count(), 1)
         self.assertEqual(Snippet.objects.get().title, "Print working dir")
+
+    def test_create_snippets_with_same_title(self):
+        for code in ("ls", "ls -la"):
+            response = self.client.post(
+                "/api/snippets/", {"title": "List files", "code": code}, format="json"
+            )
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(Snippet.objects.count(), 2)
 
     def test_snippets_ordered_by_rank_descending(self):
         Snippet.objects.create(title="Low", code="a", rank=1)
