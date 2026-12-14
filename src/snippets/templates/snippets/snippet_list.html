@@ -1,7 +1,5 @@
 {% extends "base.html" %}
 
-{% block navbar %}{% include 'snippets/navbar.html' %}{% endblock %}
-
 {% block breadcrumb %}
     <ol class="breadcrumb">
         <li><a href="/">Apps</a></li>
@@ -10,24 +8,6 @@
 {% endblock %}
 
 {% block lsidebar %}
-<div class="sidebar-module">
-    <h4>Systems</h4>
-    <ol class="list-unstyled">
-        {% for obj in systems.all %}
-        <li><span class="badge">{{ obj.count }}</span>&nbsp;{{ obj.name }}</li>
-        {% endfor %}
-    </ol>
-</div>
-<hr>
-<div class="sidebar-module">
-    <h4>Applications</h4>
-    <ol class="list-unstyled">
-        {% for obj in applications.all %}
-        <li><span class="badge">{{ obj.count }}</span>&nbsp;{{ obj.name }}</li>
-        {% endfor %}
-    </ol>
-</div>
-<hr>
 <div class="sidebar-module">
     <h4>Categories</h4>
     <ol class="list-unstyled">
