@@ -166,15 +166,23 @@ class SnippetViewTests(TestCase):
         self.assertIn("categories", response.context)
         self.assertIsInstance(response.context["form"], SnippetForm)
 
-    def test_list_view_search_filters_by_active_and_title(self):
-        match = Snippet.objects.create(title="List files", code="ls -la", active=True)
-        Snippet.objects.create(title="List files quietly", code="ls", active=False)
-        Snippet.objects.create(title="Print dir", code="pwd", active=True)
+    def test_list_view_search_filters_by_title(self):
+        match = Snippet.objects.create(title="List files", code="ls -la", rank=1)
+        Snippet.objects.create(title="Print dir", code="pwd", rank=2)
 
         response = self.client.get(reverse("snippet-list"), {"q": "list"})
 
-        results = list(response.context["object_list"])
-        self.assertEqual(results, [match])
+        self.assertEqual(list(response.context["object_list"]), [match])
+
+    def test_list_view_search_finds_snippets_shown_in_list(self):
+        # active defaults to False and the API can't set it, so search must
+        # not hide what the unfiltered list shows.
+        snippet = Snippet.objects.create(title="List files", code="ls -la")
+        self.assertFalse(snippet.active)
+
+        response = self.client.get(reverse("snippet-list"), {"q": "list"})
+
+        self.assertEqual(list(response.context["object_list"]), [snippet])
 
     def test_list_view_without_query_returns_all(self):
         Snippet.objects.create(title="One", code="a")
