@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "django-snippets-db"
 dynamic = ["version"]
-description = "Reusable Django app for storing and serving reusable code snippets."
+description = "Reusable Django app for storing and searching code snippets."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
