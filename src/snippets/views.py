@@ -34,6 +34,7 @@ class SnippetViewList(ListView):
         context = super().get_context_data(**kwargs)
         context["categories"] = Category.objects.filter().distinct()
         context["form"] = SnippetForm()
+        context["query"] = self.request.GET.get("q", "")
         return context
 
 
