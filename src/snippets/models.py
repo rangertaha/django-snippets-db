@@ -33,7 +33,7 @@ class Category(models.Model):
         verbose_name_plural = "Categories"
 
     def __str__(self):
-        return self.name
+        return self.name or ""
 
 
 class Snippet(models.Model):
@@ -60,7 +60,7 @@ class Snippet(models.Model):
         ordering = ("rank",)
 
     def __str__(self):
-        return self.title
+        return self.title or ""
 
 
 @receiver(pre_save, sender=Snippet)

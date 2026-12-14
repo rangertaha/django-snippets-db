@@ -24,6 +24,9 @@ class CategoryModelTests(TestCase):
         category = Category.objects.create(name="Linux", slug="custom-slug")
         self.assertEqual(category.slug, "custom-slug")
 
+    def test_str_without_name(self):
+        self.assertEqual(str(Category.objects.create()), "")
+
     def test_default_count_is_zero(self):
         self.assertEqual(Category.objects.create(name="Empty").count, 0)
 
@@ -40,6 +43,9 @@ class SnippetModelTests(TestCase):
     def test_str_returns_title(self):
         snippet = Snippet.objects.create(title="List files", code="ls -la")
         self.assertEqual(str(snippet), "List files")
+
+    def test_str_without_title(self):
+        self.assertEqual(str(Snippet.objects.create(code="ls")), "")
 
     def test_slug_is_autofilled_from_title_on_save(self):
         snippet = Snippet.objects.create(title="List All Files", code="ls -la")
